@@ -1,0 +1,17 @@
+rngdetect screen of screen/all_columns.csv (CPU, main index: all generators and seeds, --deep)
+input: 58 columns = the mean and SD of every column of Tables 1 and 3 and of Supplementary Table S1, as printed (24 rows each; "nd" entries as 0)
+sequences tested: 76
+hits: 7 (all tier 1); no other column, no mean column, and no other generator or seed was matched
+
+column | generator | seed | stream offset | n values | log10(chance)
+Table_1_C16:0_SD | python_random:uniform | 42 | 0 | 24 | -23.3
+Table_1_C18:2_ω-6_SD | python_random:uniform | 42 | 0 | 24 | -33.4
+Table_1_C18:3_ω-3_SD | python_random:uniform | 42 | 0 | 24 | -27.1
+Table_3_ω-3_SD | python_random:uniform | 42 | 0 | 24 | -27.9
+Table_3_ω-6_SD | python_random:uniform | 42 | 6 | 13 | -11.6
+Table_3_PUFA_SD | python_random:uniform | 42 | 0 | 10 | -7.3
+Table_3_PUFA_SD | python_random:uniform | 42 | 13 | 8 | -4.2
+
+The screen fits value = a + b * draw with its own tolerance (1.5 printed units); replay.py claims only cells that equal
+the draw, scaled by round constants, at the printed precision. The Table 3 ω-3 SD and PUFA SD columns are within the
+screen tolerance but not at the printed precision (see README, "Not explained").
